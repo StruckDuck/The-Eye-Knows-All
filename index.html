@@ -219,7 +219,7 @@
     padding: max(28px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   }
   #secretMain{ max-width:560px; margin:0 auto; }
-  .menu-head{ text-align:center; padding-top:46px; padding-bottom:26px; border-bottom:1px solid rgba(234,225,200,.25); }
+  .menu-head{ text-align:center; padding-top:0; padding-bottom:26px; border-bottom:1px solid rgba(234,225,200,.25); }
   .menu-head img{ width:100%; height:auto; border-radius:12px; display:block; margin:0 auto; }
   .menu-title, .menu-h2{ font-family:'Monthoers', Georgia, serif; font-weight:400; color:#fff; letter-spacing:.02em; margin:0; }
   .menu-title{ font-size:2.4rem; line-height:1.05; text-wrap:balance; }
@@ -238,15 +238,32 @@
   .menu-btn:hover, .menu-btn:focus-visible{ background:rgba(234,225,200,.1); }
   .menu-btn.main{ background:#EAE1C8; color:var(--ink); border-color:#EAE1C8; }
   .menu-btn.main:hover, .menu-btn.main:focus-visible{ background:#fff; }
-  .menu-links{ margin-top:26px; padding-top:22px; border-top:1px solid rgba(234,225,200,.25); display:flex; flex-direction:column; gap:22px; }
-  .menu-coffee, .menu-insta{ display:flex; align-items:center; gap:16px; }
-  .menu-coffee{ text-decoration:none; color:#EAE1C8; font-weight:600; -webkit-tap-highlight-color: transparent; }
-  .menu-coffee img{ display:block; width:120px; height:auto; flex:none; transition:transform .12s ease; }
-  .menu-coffee:active img{ transform:translateY(3px) scale(.97); }
-  .menu-insta svg{ display:block; width:120px; height:115px; flex:none; color:#EAE1C8; }
-  .menu-insta-links{ display:flex; flex-direction:column; gap:12px; min-width:0; }
-  .menu-insta-links a{ color:#EAE1C8; text-decoration:none; font-weight:600; font-size:.95rem; overflow-wrap:anywhere; }
-  .menu-insta-links a:hover{ text-decoration:underline; }
+  .menu-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 46px 12px 0; }
+  /* instagram: same idea as the coffee mug. wide screens show the accounts beside the icon; on a phone a tap
+     on the icon opens a small bubble with both accounts */
+  .menu-insta{ position:relative; display:flex; align-items:center; gap:10px; min-width:0; }
+  .instal{ display:block; padding:0; margin:0; background:none; border:0; color:#EAE1C8; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .instal svg{ display:block; width:34px; height:34px; }
+  .ipop{ display:flex; flex-direction:column; gap:3px; }
+  .ipop a{ color:#EAE1C8; text-decoration:none; font-weight:600; font-size:.85rem; white-space:nowrap; }
+  .ipop a:hover{ text-decoration:underline; }
+  /* the coffee mug: small, with the label only on wide screens. on a phone a tap on the mug opens a small
+     popup first, so a stray tap never lands straight on the payment page */
+  .menu-coffee{ position:relative; flex:none; }
+  .mugl{ display:flex; align-items:center; gap:8px; color:#EAE1C8; text-decoration:none; font-weight:600; font-size:.85rem; -webkit-tap-highlight-color:transparent; }
+  .mugl:hover{ color:#fff; }
+  .mugl img{ display:block; width:38px; height:auto; flex:none; transition:transform .12s ease; }
+  .mugl:active img{ transform:translateY(2px) scale(.97); }
+  .cdsk{ display:none; }
+  .cpop{ display:none; }
+  @media (min-width:700px){ .cdsk{ display:inline; } .mugl img{ width:44px; } }
+  @media (max-width:699px){
+    .cpop{ position:absolute; right:0; top:calc(100% + 6px); z-index:5; flex-direction:column; gap:1px; background:#41504F; color:#EAE1C8; text-decoration:none; border:1px solid #EAE1C8; border-radius:8px; padding:8px 12px; font-size:.9rem; font-weight:600; white-space:nowrap; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+    .cpop small{ font-size:.7rem; font-weight:400; opacity:.8; }
+    .menu-coffee.open .cpop{ display:flex; }
+    .ipop{ display:none; position:absolute; left:0; top:calc(100% + 6px); z-index:5; gap:8px; background:#41504F; border:1px solid #EAE1C8; border-radius:8px; padding:10px 14px; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+    .menu-insta.open .ipop{ display:flex; }
+  }
   .menu-foot{ text-align:center; font-size:.78rem; opacity:.6; padding-top:22px; }
   .secret-close{
     position:fixed; z-index:3;
@@ -483,6 +500,25 @@
   <div class="secret-panel">
     <button class="secret-close" id="secretClose" type="button" aria-label="Close">&times;</button>
     <div id="secretMain">
+      <div class="menu-top">
+        <span class="menu-insta" id="insta">
+          <button class="instal" type="button" aria-label="Instagram accounts" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>
+          </button>
+          <span class="ipop">
+            <a href="https://www.instagram.com/the_eye_knows_all" target="_blank" rel="noopener noreferrer">@the_eye_knows_all</a>
+            <a href="https://www.instagram.com/struckduckmagic" target="_blank" rel="noopener noreferrer">@struckduckmagic</a>
+          </span>
+        </span>
+        <span class="menu-coffee" id="coffee">
+          <a class="mugl" href="https://www.paypal.com/qrcodes/venmocs/d4c45dc4-b8a7-4582-be68-4916acf2c9b8?amount=5.00&amp;currency_code=USD&amp;created=1791899438.6351418" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee">
+            <img src="assets/tip-mug.png?v=1" srcset="assets/tip-mug.png?v=1 1x, assets/tip-mug@2x.png?v=1 2x" width="120" height="115" alt="">
+            <span class="cdsk">Buy me a coffee</span>
+          </a>
+          <a class="cpop" href="https://www.paypal.com/qrcodes/venmocs/d4c45dc4-b8a7-4582-be68-4916acf2c9b8?amount=5.00&amp;currency_code=USD&amp;created=1791899438.6351418" target="_blank" rel="noopener noreferrer">Buy me a coffee<small>Opens Venmo</small></a>
+        </span>
+      </div>
+
       <div class="menu-head">
         <h1 class="menu-title"><img src="assets/menu-header.jpg" width="1200" height="269" alt="The Eye Knows All"></h1>
       </div>
@@ -573,19 +609,6 @@
         <p><strong>Android (Chrome):</strong> tap the three-dot menu, then Add to Home screen (or Install app), then Add.</p>
       </details>
 
-      <div class="menu-links">
-        <a class="menu-coffee" href="https://www.paypal.com/qrcodes/venmocs/d4c45dc4-b8a7-4582-be68-4916acf2c9b8?amount=5.00&amp;currency_code=USD&amp;created=1791899438.6351418" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee">
-          <img src="assets/tip-mug.png?v=1" srcset="assets/tip-mug.png?v=1 1x, assets/tip-mug@2x.png?v=1 2x" width="120" height="115" alt="">
-          <span>Buy me a coffee</span>
-        </a>
-        <div class="menu-insta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>
-          <div class="menu-insta-links">
-            <a href="https://www.instagram.com/the_eye_knows_all" target="_blank" rel="noopener noreferrer">@the_eye_knows_all</a>
-            <a href="https://www.instagram.com/joshua_stacy_up_close" target="_blank" rel="noopener noreferrer">@joshua_stacy_up_close</a>
-          </div>
-        </div>
-      </div>
       <div class="menu-foot">&copy; 2026 Joshua Stacy. All rights reserved.</div>
     </div>
   </div>
@@ -1901,6 +1924,38 @@
     inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); inp.blur(); } });
     go.addEventListener('click', reveal);
     showTyping();
+  })();
+
+
+  // coffee mug and Instagram (same idea as Faro Lab): on a phone a tap on the icon opens a small bubble,
+  // and a tap on a link inside it goes on. only one bubble is open at a time
+  (function(){
+    var phone = window.matchMedia('(max-width:699px)');
+    var coffee = document.getElementById('coffee'), insta = document.getElementById('insta');
+    if (!coffee || !insta) return;
+    function closeAll(except){
+      if (coffee !== except) coffee.classList.remove('open');
+      if (insta !== except) insta.classList.remove('open');
+    }
+    coffee.querySelector('.mugl').addEventListener('click', function(e){
+      if (!phone.matches) return;
+      e.preventDefault();
+      closeAll(coffee);
+      coffee.classList.toggle('open');
+    });
+    insta.querySelector('.instal').addEventListener('click', function(){
+      if (!phone.matches) return;
+      closeAll(insta);
+      insta.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e){
+      if (!coffee.contains(e.target)) coffee.classList.remove('open');
+      if (!insta.contains(e.target)) insta.classList.remove('open');
+    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAll(null); });
+    coffee.querySelector('.cpop').addEventListener('click', function(){ setTimeout(function(){ closeAll(null); }, 100); });
+    insta.querySelector('.ipop').addEventListener('click', function(){ setTimeout(function(){ closeAll(null); }, 100); });
+    secretClose.addEventListener('click', function(){ closeAll(null); });
   })();
 
   // coming back from the demo (index.html?menu) reopens the secret menu
