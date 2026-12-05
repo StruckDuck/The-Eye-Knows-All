@@ -238,7 +238,7 @@
   .menu-btn:hover, .menu-btn:focus-visible{ background:rgba(234,225,200,.1); }
   .menu-btn.main{ background:#EAE1C8; color:var(--ink); border-color:#EAE1C8; }
   .menu-btn.main:hover, .menu-btn.main:focus-visible{ background:#fff; }
-  .menu-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 46px 12px 0; }
+  .menu-top{ display:flex; align-items:center; justify-content:flex-start; gap:22px; padding:8px 46px 12px 0; }
   /* instagram: same idea as the coffee mug. wide screens show the accounts beside the icon; on a phone a tap
      on the icon opens a small bubble with both accounts */
   .menu-insta{ position:relative; display:flex; align-items:center; gap:10px; min-width:0; }
@@ -256,9 +256,9 @@
   .mugl:active img{ transform:translateY(2px) scale(.97); }
   .cdsk{ display:none; }
   .cpop{ display:none; }
-  @media (min-width:700px){ .cdsk{ display:inline; } .mugl img{ width:44px; } }
+  @media (min-width:700px){ .cdsk{ display:inline; } .mugl img{ width:44px; } .menu-top{ justify-content:space-between; padding-right:0; } }
   @media (max-width:699px){
-    .cpop{ position:absolute; right:0; top:calc(100% + 6px); z-index:5; flex-direction:column; gap:1px; background:#41504F; color:#EAE1C8; text-decoration:none; border:1px solid #EAE1C8; border-radius:8px; padding:8px 12px; font-size:.9rem; font-weight:600; white-space:nowrap; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+    .cpop{ position:absolute; left:0; top:calc(100% + 6px); z-index:5; flex-direction:column; gap:1px; background:#41504F; color:#EAE1C8; text-decoration:none; border:1px solid #EAE1C8; border-radius:8px; padding:8px 12px; font-size:.9rem; font-weight:600; white-space:nowrap; box-shadow:0 6px 24px rgba(0,0,0,.45); }
     .cpop small{ font-size:.7rem; font-weight:400; opacity:.8; }
     .menu-coffee.open .cpop{ display:flex; }
     .ipop{ display:none; position:absolute; left:0; top:calc(100% + 6px); z-index:5; gap:8px; background:#41504F; border:1px solid #EAE1C8; border-radius:8px; padding:10px 14px; box-shadow:0 6px 24px rgba(0,0,0,.45); }
