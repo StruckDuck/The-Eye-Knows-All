@@ -1928,7 +1928,7 @@
 
 
   // coffee mug and Instagram (same idea as Faro Lab): on a phone a tap on the icon opens a small bubble,
-  // and a tap on a link inside it goes on. only one bubble is open at a time
+  // and a tap on a link inside it goes on (for the mug, a second tap on the mug itself goes on too). only one bubble is open at a time
   (function(){
     var phone = window.matchMedia('(max-width:699px)');
     var coffee = document.getElementById('coffee'), insta = document.getElementById('insta');
@@ -1939,9 +1939,11 @@
     }
     coffee.querySelector('.mugl').addEventListener('click', function(e){
       if (!phone.matches) return;
+      // the first tap opens the bubble; a second tap on the mug goes on to Venmo, like a tap on the bubble
+      if (coffee.classList.contains('open')){ setTimeout(function(){ closeAll(null); }, 100); return; }
       e.preventDefault();
       closeAll(coffee);
-      coffee.classList.toggle('open');
+      coffee.classList.add('open');
     });
     insta.querySelector('.instal').addEventListener('click', function(){
       if (!phone.matches) return;
