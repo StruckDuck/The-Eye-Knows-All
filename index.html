@@ -267,7 +267,10 @@
   .deep-sec summary::after{ content:'+'; font-weight:400; font-size:1.2rem; color:#EAE1C8; }
   .deep-sec[open] summary::after{ content:'\2212'; }
   .deep-sec summary svg{ width:135px; height:auto; fill:#EAE1C8; display:block; }
-  .deep-sec p, .deep-sec ul{ font-size:.88rem; line-height:1.45; margin:.6em 0 0; }
+  .deep-sec p, .deep-sec ul, .deep-sec ol{ font-size:.88rem; line-height:1.45; margin:.6em 0 0; }
+  .deep-sec ol, .menu-sec ol{ padding-left:1.3em; }
+  .menu-sec ol{ margin:.6em 0 0; }
+  .deep-sec ol li, .menu-sec ol li{ margin-bottom:.35em; }
   .deep-sec ul{ padding-left:1.2em; }
   .deep-sec li{ margin-bottom:.35em; }
   .prac-modes{ display:flex; gap:8px; margin:.8em 0 0; }
@@ -487,14 +490,21 @@
 
       <section class="menu-sec">
         <h2 class="menu-h2">What it looks like</h2>
-        <p>Ask a friend to think of something, like a name, a color or a city, and write it down so The Eye can&rsquo;t see or hear it. You type a question into your phone, right in front of them, and poke the eye. It closes, it opens, and it tells them what they were thinking.</p>
+        <p>Ask a friend to think of something, like a name, a color or a city, and write it down so The Eye can&rsquo;t see or hear it. You type a question into your phone, right in front of them, and tap The Eye. It closes, it opens, and it tells them what they were thinking.</p>
       </section>
 
       <section class="menu-sec">
         <h2 class="menu-h2">How it works</h2>
-        <p>The Eye doesn&rsquo;t read minds. You do all the work, and nobody sees it. Make sure you see what your friend writes down before you start.</p>
-        <p>Next to the question box is a secret button disguised as a gross zit. Tap it, and everything you type after is quietly saved as the secret answer, while the screen types out an innocent question for you. Tap it again, or double-tap the space bar, to lock the secret in. Finish your real question and poke the eye. You have 37 characters including spaces for the secret.</p>
-        <p>To everyone watching, you only typed a question. The Eye reveals the answer you secretly typed.</p>
+        <p>The secret to The Eye is a hidden input mode that lets you tell The Eye the answer while typing the question. Make sure you see what your friend writes down before you start.</p>
+        <ol>
+          <li>There is a secret button above and to the right of The Eye disguised as a gross zit. Tap it before you type.</li>
+          <li>As you type the answer the screen types out a neutral question for you. You have 37 characters including spaces.</li>
+          <li>Double-tap the space bar to lock the secret in.</li>
+          <li>Finish typing your real question and tap The Eye.</li>
+          <li>The Eye reveals the answer you secretly typed.</li>
+          <li>To ask another question, tap The Eye again. It closes and reopens with a clean question box.</li>
+        </ol>
+        <p>Want the spectator to type the question themselves? See Banking a secret below.</p>
       </section>
 
       <div class="menu-cta">
@@ -503,8 +513,8 @@
 
       <details class="deep-sec" open>
         <summary>Asking the question</summary>
-        <p>Clearly state the thing you want The Eye to guess. The question is how The Eye knows what kind of answer to show, and since you are typing it anyway, it costs you nothing.</p>
-        <p>Say name, city, month or day and The Eye capitalizes the answer. Say year and The Eye turns the number you spell into a full year.</p>
+        <p>Clearly state the thing you want The Eye to guess. The question is how The Eye knows what kind of answer to show.</p>
+        <p>Say name, city, month or day and The Eye capitalizes the answer. Say year and The Eye turns the number you spell into a full year (see Number, Year, Card for the full spelling rules).</p>
         <p>Examples:</p>
         <ul>
           <li>Can you guess what name they are thinking of?</li>
@@ -517,13 +527,13 @@
         <p>These three have their own spelling rules. Read them, then try them in the practice box at the bottom.</p>
         <p><strong>Number</strong></p>
         <p>This is useful for anyone whose phone keyboard separates the number and letter keys. Switching to numbers while seemingly typing a question could look suspicious if noticed.</p>
-        <p>Simply spell out any number between 0-100. If you type &ldquo;twelve&rdquo;, The Eye shows 12. If you type &ldquo;seventy five&rdquo; or &ldquo;seventyfive&rdquo; The Eye will show 75. Don&rsquo;t worry about misspelling a number, The Eye knows all.</p>
+        <p>Simply spell out any number between 0-100. If you type &ldquo;twelve&rdquo;, The Eye shows 12. If you type &ldquo;seventy five&rdquo; or &ldquo;seventyfive&rdquo; The Eye will show 75. Don&rsquo;t worry about misspelling a number.</p>
         <p><strong>Year</strong></p>
         <p>This one is also useful for anyone whose phone keyboard separates the number and letter keys.</p>
         <p>Simply spell out the last two digits of whatever year you want The Eye to guess within the past 100 years. Spell a number lower than the current year&rsquo;s last two digits and The Eye guesses that year from the 2000&rsquo;s, so &ldquo;thirteen&rdquo; shows 2013. Anything higher gives the 1900s, so &ldquo;seventy five&rdquo; shows 1975. Say the word year in your question so The Eye knows to show a year.</p>
         <p><strong>Card</strong></p>
-        <p>For Card, type the rank and the suit of the card you want The Eye to guess. For the ace of hearts type &ldquo;a h&rdquo;, for the seven of clubs type &ldquo;seven c&rdquo;, jack of diamonds type &ldquo;j d&rdquo;, for the ten of spades type &ldquo;ten s&rdquo;. The space is optional, so &ldquo;ah&rdquo; and &ldquo;sevenc&rdquo; work too.</p>
-        <p>Single letters work for the suit (h, d, c, s) and for face cards (a, j, q, k), so &ldquo;k h&rdquo; is the King of Hearts. The Eye answers in words, like seven of clubs or queen of diamonds.</p>
+        <p>For Card, type the rank and the suit of the card you want The Eye to guess with or without a space. For the ace of hearts type &ldquo;a h&rdquo;, for the seven of clubs type &ldquo;seven c&rdquo;, jack of diamonds type &ldquo;j d&rdquo;, for the ten of spades type &ldquo;ten s&rdquo;. The spacing doesn&rsquo;t matter, so &ldquo;ah&rdquo; and &ldquo;sevenc&rdquo; work too.</p>
+        <p>Single letters work for the suit (h, d, c, s) and for face cards (a, j, q, k), so &ldquo;k h&rdquo; is the King of Hearts.</p>
         <p><strong>Practice</strong></p>
         <p id="pracHint">Spell a number. The decoy sentence will appear as you type.</p>
         <div class="prac-modes" id="pracModes" role="group" aria-label="Practice category">
@@ -541,30 +551,21 @@
         <p class="prac-note" id="pracNote"></p>
       </details>
       <details class="deep-sec">
-        <summary>Banking a secret</summary>
-        <p>Banking lets you save a secret word for later and let the spectator type a question themselves.</p>
-        <p><b>Setup (once).</b> Type your preset question below, for example: Will I ever have a hot bod? Then choose the preset answer: Yes, No or Random. Random gives about half yes, a quarter &ldquo;ask again&rdquo; and a quarter no.</p>
+        <summary>Banking a secret: let the spectator type the question</summary>
+        <p>The Eye allows you to bank a secret that you will force later in the routine while demonstrating the basic function of the app.</p>
         <div class="eight-set">
-          <label>Preset question<input type="text" id="eightQ" autocomplete="off" autocapitalize="sentences" placeholder="Will I ever have a hot bod?"></label>
+          <label>Preset question<input type="text" id="eightQ" autocomplete="off" autocapitalize="sentences" placeholder="Will I ever be rich?"></label>
           <label>Preset answer<select id="eightA"><option value="yes">Yes</option><option value="no">No</option><option value="random">Random</option></select></label>
         </div>
-        <p><b>Banking a secret.</b></p>
-        <ol style="padding-left:1.3em;margin:.4em 0 0;line-height:1.45">
-          <li>Spectator thinks of something and you see it, or you think of something that you will force on the spectator later in the routine.</li>
-          <li>Tap the lower left zit. The left dot at the bottom right disappears.</li>
-          <li>Tap the question box and type the secret that you peeked or the thing you will force later. The preset yes/no question that you chose will fill in its place.</li>
-          <li>Lock it by double tapping the space bar, or tap the blemish again. Finish the question however you like.</li>
-          <li>Poke the eye. It gives the preset yes or no answer.</li>
-          <li>Poke the eye again to clear the text box. <b>DO NOT TAP RESET AT THIS POINT.</b> Reset clears the bank and resets everything.</li>
-          <li>You can now use the app normally as many times as you like. The secret word you banked stays in the app&rsquo;s memory until you summon it again.</li>
-          <li>If you banked a force item, this is when you want to perform the force on the spectator.</li>
-          <li>Tap the bottom blemish once more to arm the reveal. The left dot comes back.</li>
-          <li>Hand the phone to anyone. They type a question pertaining to the banked secret themselves and poke. The eye reveals the banked secret.</li>
+        <ol>
+          <li>Tap the lower left zit before you type.</li>
+          <li>Type whatever you want to force on your spectator (a playing card, a name, a shape etc.). As you type, the app fills in a preset yes/no question. The default question is &ldquo;Will I ever be rich?&rdquo; but you can change this above.</li>
+          <li>Lock the secret by double tapping the space bar. Then finish typing the question.</li>
+          <li>Tap The Eye. It shows the type of answer you chose above. The secret is now banked and stored for later.</li>
+          <li>Tap The Eye again to clear the question box. You can keep using the top zit to make The Eye read people&rsquo;s minds as much as you like. <b>Do not tap Reset.</b> Reset clears the banked secret.</li>
+          <li>When you are ready to show the banked secret, tap the lower left zit again.</li>
+          <li>Hand the phone to your spectator. They type the question themselves and tap The Eye. It reveals the banked secret.</li>
         </ol>
-        <p><b>Starting over.</b> Poking the eye again after a reveal closes and reopens it with a clean question box. It keeps a banked word. The Reset button clears everything, including a banked word.</p>
-        <p><b>The indicator dots.</b> Near the bottom right of the screen are two dots in the artwork. Each one stands for one of the zits. A covered dot is a signal to you, and it looks like part of the skin to everyone else.</p>
-        <p><b>Right dot, the top zit.</b> Disappears while the top zit is armed, from the moment you tap it until the answer is revealed.</p>
-        <p><b>Left dot, the lower-left zit.</b> Covered from your first tap on the blemish, through typing and locking the secret, and while the word waits banked. It comes back when you tap the blemish to arm the reveal, which tells you the phone is ready to hand over. Tap the blemish again and it covers once more, because the reveal is disarmed. After the reveal it stays visible.</p>
       </details>
       <details class="deep-sec">
         <summary>Add to your home screen</summary>
@@ -640,12 +641,12 @@
   var FILLER = 'Can you guess what they are thinking?';
 
   // eight ball mode settings (kept on this device) and the banked secret
-  var EIGHT = { q:'', a:'random' };
+  var EIGHT = { q:'Will I ever be rich?', a:'random' };
   var bankedSecret = '';
   var bankedArmed = false; // a second lower-left tap arms the banked reveal for the next poke
   try {
     var es = JSON.parse(window.localStorage.getItem('eyeEight') || 'null');
-    if (es){ EIGHT.q = String(es.q || ''); EIGHT.a = (es.a === 'yes' || es.a === 'no') ? es.a : 'random'; }
+    if (es){ EIGHT.q = String(es.q || '').trim() ? String(es.q) : EIGHT.q; EIGHT.a = (es.a === 'yes' || es.a === 'no') ? es.a : 'random'; }
   } catch(err){}
   // keep the dot indicator in step with the secret entry state
   setInterval(function(){
