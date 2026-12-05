@@ -1699,10 +1699,33 @@
   var cardIdx = 0;
   try { cardIdx = parseInt(window.localStorage.getItem('eyeDemoCard') || '0', 10) || 0; } catch(err){}
   cardIdx = ((cardIdx % CARDS.length) + CARDS.length) % CARDS.length;
-  try { window.localStorage.setItem('eyeDemoCard', String((cardIdx + 1) % CARDS.length)); } catch(err){}
+  if (/[?&]demo=2(&|$)/.test(location.search)){ try { window.localStorage.setItem('eyeDemoCard', String((cardIdx + 1) % CARDS.length)); } catch(err){} }
   var CARD = CARDS[cardIdx];
 
-  var FRIEND = { word:'teal', q:'Can you guess what color Whitney is picturing?' };
+  // which demo: ?demo=1 is the basic trick, ?demo=2 is the whole routine
+  var DEMO = /[?&]demo=2(&|$)/.test(location.search) ? 2 : 1;
+  // the example matches the pitch the menu showed last
+  var EXAMPLES = [
+    { word:'Dana',      q:'Can you guess what name Whitney wrote?',
+      slip:'Dana', setup:'You ask Whitney to write down the name of a loved one where The Eye cannot see it, and to show the group. You see that she wrote <b>Dana</b>.',
+      tip:'Say <b>name</b> in your question and The Eye capitalizes the answer.' },
+    { word:'lamp',      q:'Can you guess what Whitney is pointing to?',
+      slip:null, setup:'You ask Whitney to point to something random in the room. You see that she is pointing at the <b>lamp</b>.',
+      tip:'Clearly state the thing you want The Eye to guess. The question is how The Eye knows what kind of answer to show.' },
+    { word:'teal',      q:'Can you guess what color Whitney is holding?',
+      slip:null, setup:'You ask Whitney to pick her favorite color from a pack of crayons and put it behind her back. You see that she picked <b>teal</b>.',
+      tip:'Clearly state the thing you want The Eye to guess, like color.' },
+    { word:'circle',    q:'Can you guess what shape Whitney drew?',
+      slip:null, setup:'You ask Whitney to draw a shape on a piece of paper in front of the group, where The Eye cannot see it. You see that she drew a <b>circle</b>.',
+      tip:'Clearly state the thing you want The Eye to guess, like shape.' },
+    { word:'forty two', q:'Can you guess what number Whitney wrote?',
+      slip:'42', setup:'You ask Whitney to write a number between 1 and 100 on a piece of paper in front of the group. You see that she wrote <b>42</b>. You will type it spelled out.',
+      tip:'Spell any number from 0 to 100 and The Eye shows it as digits. Misspelling it is fine.' }
+  ];
+  var pitchIdx = 0;
+  try { pitchIdx = parseInt(window.localStorage.getItem('eyePitchShown') || '0', 10) || 0; } catch(err){}
+  pitchIdx = ((pitchIdx % EXAMPLES.length) + EXAMPLES.length) % EXAMPLES.length;
+  var FRIEND = EXAMPLES[pitchIdx];
   var CARD_Q = 'What card am I thinking of?';
   var CAPTURE_LIMIT = FILLER.length;
 
@@ -1772,133 +1795,148 @@
 
   var steps = [];
   var si = -1, cur = null, dynEl = null, lastDyn = '', nudgeTimer = null;
+  function pre(text){ return DEMO === 2 ? 'Act 2: ' + text : text.charAt(0).toUpperCase() + text.slice(1); }
 
-  // 0: intro
+  // ---- intro
   steps.push({ intro:true, html:function(){
-    return head('Demonstration') +
-      '<p class="coach-text">You will run the whole routine once on your phone: bank a force card, read a friend’s mind, then reveal the banked card. It takes about three minutes.</p>' +
+    if (DEMO === 1) return head('Demo 1: The basic trick') +
+      '<p class="coach-text">You will perform the basic trick once on a pretend friend. It takes about a minute.</p>' +
+      '<div class="coach-row"><button class="coach-skip" data-a="skip" type="button">Exit demo</button><button class="coach-btn" data-a="next" type="button">Start demonstration</button></div>';
+    return head('Demo 2: Banking and the force') +
+      '<p class="coach-text">You will run the whole routine once on your phone: bank a force card, read a friend\u2019s mind, then reveal the banked card. It takes about three minutes.</p>' +
       '<p class="coach-note">Each time you run this demo it uses a different card.</p>' +
       '<div class="coach-row"><button class="coach-skip" data-a="skip" type="button">Exit demo</button><button class="coach-btn" data-a="next" type="button">Start demonstration</button></div>';
   }});
 
-  // ---- act 1: the 8 ball, banking the card
-  steps.push({ // 1
-    allow:function(){ return [zitLow]; }, ring:function(){ return zitLow; }, tag:'Lower left zit', tiny:true,
-    html:function(){ return head('Act 1: the 8 ball') +
-      '<p class="coach-text">You start as if this is a magic 8 ball. Secretly, you will bank your force card. The card you will force is the <b>' + esc(CARD.words) + '</b>.</p>' +
-      '<p class="coach-sub">Tap the lower left zit before you type.</p>' + foot(''); },
-    done:function(){ return capture.active && capture.bank; }
-  });
-  steps.push({ // 2
-    typing:true, gate:CARD.typed.toLowerCase(),
-    allow:function(){ return [questionInput, zitLow]; },
-    ring:function(){ return (document.activeElement === questionInput || questionInput.value) ? null : questionInput; }, tag:'Tap the box',
-    zitOk:function(){ return bufIs(CARD.typed.toLowerCase()); },
-    html:function(){ return head('Act 1: bank the card') +
-      '<p class="coach-text">Tap the question box and type <b>' + esc(CARD.typed) + '</b>. The screen types the preset question instead of what you are typing.</p>' +
-      '<div id="coachDyn"></div>' + foot(''); },
-    dyn:function(){ return targetBlock(CARD.typed.toLowerCase()); },
-    done:function(){ return capture.locked; }
-  });
-  steps.push({ // 3
-    typing:true, allow:function(){ return [questionInput]; }, ring:function(){ return null; },
-    html:function(){ return head('Act 1: finish the question') +
-      '<p class="coach-text">Finish typing the question, like a normal 8 ball question.</p><div id="coachDyn"></div>' + foot(''); },
-    dyn:function(){ return remainingBlock(EIGHT.q); },
-    done:function(){ return questionDone(8); }
-  });
-  steps.push({ // 4
-    allow:function(){ return [pokeZone]; }, ring:function(){ return state.busy ? null : pokeZone; }, tag:'Tap The Eye',
-    html:function(){ return head('Act 1: tap The Eye') + '<div id="coachDyn"></div>' + foot(''); },
-    dyn:function(){ return state.busy ? '<p class="coach-text">The Eye is concentrating. Wait for it.</p>' : '<p class="coach-text">Tap The Eye.</p>'; },
-    done:function(){ return state.revealed && !state.busy; }
-  });
-  steps.push({ bottom:true, // 5
-    allow:function(){ return [pokeZone]; }, ring:function(){ return state.busy ? null : pokeZone; }, tag:'Tap The Eye',
-    html:function(){ return head('The card is banked') +
-      '<p class="coach-text">The Eye answered like an 8 ball. That is all your audience sees. The card is now banked.</p>' +
-      '<p class="coach-sub">Tap The Eye again to clear the question box. <b>Do not tap Reset.</b> Reset clears the banked card.</p>' + foot(''); },
-    done:function(){ return clearedAgain(); }
-  });
+  // ---- act 1: the 8 ball, banking the card (demo 2 only)
+  if (DEMO === 2){
+    steps.push({
+      allow:function(){ return [zitLow]; }, ring:function(){ return zitLow; }, tag:'Lower left zit', tiny:true,
+      html:function(){ return head('Act 1: the 8 ball') +
+        '<p class="coach-text">You start as if this is a magic 8 ball. Secretly, you will bank your force card. The card you will force is the <b>' + esc(CARD.words) + '</b>.</p>' +
+        '<p class="coach-sub">Tap the lower left zit before you type.</p>' + foot(''); },
+      done:function(){ return capture.active && capture.bank; }
+    });
+    steps.push({
+      typing:true, gate:CARD.typed.toLowerCase(),
+      allow:function(){ return [questionInput, zitLow]; },
+      ring:function(){ return (document.activeElement === questionInput || questionInput.value) ? null : questionInput; }, tag:'Tap the box',
+      zitOk:function(){ return bufIs(CARD.typed.toLowerCase()); },
+      html:function(){ return head('Act 1: bank the card') +
+        '<p class="coach-text">Tap the question box and type <b>' + esc(CARD.typed) + '</b>. The screen types the preset question instead of what you are typing.</p>' +
+        '<div id="coachDyn"></div>' + foot(''); },
+      dyn:function(){ return targetBlock(CARD.typed.toLowerCase()); },
+      done:function(){ return capture.locked; }
+    });
+    steps.push({
+      typing:true, allow:function(){ return [questionInput]; }, ring:function(){ return null; },
+      html:function(){ return head('Act 1: finish the question') +
+        '<p class="coach-text">Finish typing the question, like a normal 8 ball question.</p><div id="coachDyn"></div>' + foot(''); },
+      dyn:function(){ return remainingBlock(EIGHT.q); },
+      done:function(){ return questionDone(8); }
+    });
+    steps.push({
+      allow:function(){ return [pokeZone]; }, ring:function(){ return state.busy ? null : pokeZone; }, tag:'Tap The Eye',
+      html:function(){ return head('Act 1: tap The Eye') + '<div id="coachDyn"></div>' + foot(''); },
+      dyn:function(){ return state.busy ? '<p class="coach-text">The Eye is concentrating. Wait for it.</p>' : '<p class="coach-text">Tap The Eye.</p>'; },
+      done:function(){ return state.revealed && !state.busy; }
+    });
+    steps.push({ bottom:true,
+      allow:function(){ return [pokeZone]; }, ring:function(){ return state.busy ? null : pokeZone; }, tag:'Tap The Eye',
+      html:function(){ return head('The card is banked') +
+        '<p class="coach-text">The Eye answered like an 8 ball. That is all your audience sees. The card is now banked.</p>' +
+        '<p class="coach-sub">Tap The Eye again to clear the question box. <b>Do not tap Reset.</b> Reset clears the banked card.</p>' + foot(''); },
+      done:function(){ return clearedAgain(); }
+    });
+  }
 
-  // ---- act 2: the real trick
-  steps.push({ // 6
-    html:function(){ return head('Act 2: reading a mind') +
-      slip(FRIEND.word) +
-      '<p class="coach-text">You ask your friend Whitney to think of a color and write it down where The Eye cannot see. You see that she wrote <b>' + esc(FRIEND.word) + '</b>.</p>' + foot('Next'); }
+  // ---- the basic trick (act 2 in demo 2)
+  steps.push({
+    html:function(){ return head(DEMO === 2 ? 'Act 2: reading a mind' : 'The setup') +
+      (FRIEND.slip ? slip(FRIEND.slip) : '') +
+      '<p class="coach-text">' + FRIEND.setup + '</p>' + foot('Next'); }
   });
-  steps.push({ // 7
+  steps.push({
     allow:function(){ return [zitTop]; }, ring:function(){ return zitTop; }, tag:'Top zit', tiny:true,
-    html:function(){ return head('Act 2: the top zit') +
+    html:function(){ return head(pre('the top zit')) +
       '<p class="coach-text">The zit above and to the right of The Eye reads a mind right away.</p>' +
       '<p class="coach-sub">Tap it before you type.</p>' + foot(''); },
     done:function(){ return capture.active && !capture.bank; }
   });
-  steps.push({ // 8
-    typing:true, gate:FRIEND.word,
+  steps.push({
+    typing:true, gate:FRIEND.word.toLowerCase(),
     allow:function(){ return [questionInput, zitTop]; },
     ring:function(){ return (document.activeElement === questionInput || questionInput.value) ? null : questionInput; }, tag:'Tap the box',
-    zitOk:function(){ return bufIs(FRIEND.word); },
-    html:function(){ return head('Act 2: type the secret') +
+    zitOk:function(){ return bufIs(FRIEND.word.toLowerCase()); },
+    html:function(){ return head(pre('type the secret')) +
       '<p class="coach-text">Tap the question box and type <b>' + esc(FRIEND.word) + '</b>. The screen types a neutral question for you.</p>' +
       '<div id="coachDyn"></div>' + foot(''); },
-    dyn:function(){ return targetBlock(FRIEND.word); },
+    dyn:function(){ return targetBlock(FRIEND.word.toLowerCase()); },
     done:function(){ return capture.locked; }
   });
-  steps.push({ // 9
+  steps.push({
     typing:true, allow:function(){ return [questionInput]; }, ring:function(){ return null; },
-    html:function(){ return head('Act 2: finish the question') +
+    html:function(){ return head(pre('finish the question')) +
       '<p class="coach-text">Finish the sentence. Name the thing you want The Eye to guess.</p><div id="coachDyn"></div>' + foot(''); },
     dyn:function(){ return remainingBlock(FRIEND.q); },
     done:function(){ return questionDone(15); }
   });
-  steps.push({ // 10
+  steps.push({
     allow:function(){ return [pokeZone]; }, ring:function(){ return state.busy ? null : pokeZone; }, tag:'Tap The Eye',
-    html:function(){ return head('Act 2: tap The Eye') + '<div id="coachDyn"></div>' + foot(''); },
+    html:function(){ return head(pre('tap The Eye')) + '<div id="coachDyn"></div>' + foot(''); },
     dyn:function(){ return state.busy ? '<p class="coach-text">The Eye is concentrating. Wait for it.</p>' : '<p class="coach-text">Tap The Eye.</p>'; },
     done:function(){ return state.revealed && !state.busy; }
   });
-  steps.push({ bottom:true, // 11
-    allow:function(){ return [pokeZone]; }, ring:function(){ return state.busy ? null : pokeZone; }, tag:'Tap The Eye',
-    html:function(){ return head('That is the real trick') +
-      '<p class="coach-text">The Eye named what your friend wrote. In a real show you would do this a few times.</p>' +
-      '<p class="coach-sub">Tap The Eye again to clear it.</p>' + foot(''); },
-    done:function(){ return clearedAgain(); }
-  });
 
-  // ---- act 3: the banked card
-  steps.push({ // 12
-    html:function(){ return head('Act 3: the force') +
-      slip(CARD.words) +
-      '<p class="coach-text">Now use your favorite card force to put the <b>' + esc(CARD.words) + '</b> in your spectator’s hands.</p>' + foot('Next'); }
-  });
-  steps.push({ // 13
-    allow:function(){ return [zitLow]; }, ring:function(){ return zitLow; }, tag:'Lower left zit', tiny:true,
-    html:function(){ return head('Act 3: load the banked card') +
-      '<p class="coach-text">Tap the lower left zit again to load the card you banked in Act 1.</p>' + foot(''); },
-    done:function(){ return bankedArmed; }
-  });
-  steps.push({ // 14
-    typing:true, allow:function(){ return [questionInput]; },
-    ring:function(){ return (document.activeElement === questionInput || questionInput.value) ? null : questionInput; }, tag:'Tap the box',
-    html:function(){ return head('Act 3: hand it over') +
-      '<p class="coach-text">Hand the phone to your spectator. They tap the question box and type:</p><div id="coachDyn"></div>' + foot(''); },
-    dyn:function(){ return remainingBlock(CARD_Q); },
-    done:function(){ return questionDone(10); }
-  });
-  steps.push({ // 15
-    allow:function(){ return [pokeZone]; }, ring:function(){ return state.busy ? null : pokeZone; }, tag:'Tap The Eye',
-    html:function(){ return head('Act 3: tap The Eye') + '<div id="coachDyn"></div>' + foot(''); },
-    dyn:function(){ return state.busy ? '<p class="coach-text">The Eye is concentrating. Wait for it.</p>' : '<p class="coach-text">Your spectator taps The Eye.</p>'; },
-    done:function(){ return state.revealed && !state.busy; }
-  });
-  steps.push({ bottom:true, // 16: final
-    html:function(){ return head('There is your card') +
-      '<p class="coach-text">The Eye shows the card you banked at the very start. You typed <b>' + esc(CARD.typed) + '</b>.</p>' +
-      '<p class="coach-sub">' + esc(CARD.tip) + ' Digits work for 2 through 10 too, if your phone keyboard puts numbers above the letters (10s is the ten of spades).</p>' +
-      '<p class="coach-note">In the app, swipe down with two fingers over The Eye to open the secret menu.</p>' +
-      '<div class="coach-row"><button class="coach-btn alt" data-a="again" type="button">Try again</button><button class="coach-btn" data-a="open" type="button">Open the app</button></div>'; }
-  });
+  if (DEMO === 1){
+    steps.push({ bottom:true,
+      html:function(){ return head('That is the basic trick') +
+        '<p class="coach-text">The Eye named what your friend ' + (pitchIdx === 1 ? 'pointed at' : (pitchIdx === 2 ? 'picked' : (pitchIdx === 3 ? 'drew' : 'wrote'))) + '. In a real show you would do this a few times.</p>' +
+        '<p class="coach-sub">' + FRIEND.tip + '</p>' +
+        '<div class="coach-row"><button class="coach-btn alt" data-a="again" type="button">Try again</button><button class="coach-btn" data-a="skip" type="button">Back to menu</button></div>'; }
+    });
+  } else {
+    steps.push({ bottom:true,
+      allow:function(){ return [pokeZone]; }, ring:function(){ return state.busy ? null : pokeZone; }, tag:'Tap The Eye',
+      html:function(){ return head('That is the real trick') +
+        '<p class="coach-text">The Eye named what your friend ' + (pitchIdx === 1 ? 'pointed at' : (pitchIdx === 2 ? 'picked' : (pitchIdx === 3 ? 'drew' : 'wrote'))) + '. In a real show you would do this a few times.</p>' +
+        '<p class="coach-sub">Tap The Eye again to clear it.</p>' + foot(''); },
+      done:function(){ return clearedAgain(); }
+    });
+    // ---- act 3: the banked card
+    steps.push({
+      html:function(){ return head('Act 3: the force') +
+        slip(CARD.words) +
+        '<p class="coach-text">Now use your favorite card force to put the <b>' + esc(CARD.words) + '</b> in your spectator\u2019s hands.</p>' + foot('Next'); }
+    });
+    steps.push({
+      allow:function(){ return [zitLow]; }, ring:function(){ return zitLow; }, tag:'Lower left zit', tiny:true,
+      html:function(){ return head('Act 3: load the banked card') +
+        '<p class="coach-text">Tap the lower left zit again to load the card you banked in Act 1.</p>' + foot(''); },
+      done:function(){ return bankedArmed; }
+    });
+    steps.push({
+      typing:true, allow:function(){ return [questionInput]; },
+      ring:function(){ return (document.activeElement === questionInput || questionInput.value) ? null : questionInput; }, tag:'Tap the box',
+      html:function(){ return head('Act 3: hand it over') +
+        '<p class="coach-text">Hand the phone to your spectator. They tap the question box and type:</p><div id="coachDyn"></div>' + foot(''); },
+      dyn:function(){ return remainingBlock(CARD_Q); },
+      done:function(){ return questionDone(10); }
+    });
+    steps.push({
+      allow:function(){ return [pokeZone]; }, ring:function(){ return state.busy ? null : pokeZone; }, tag:'Tap The Eye',
+      html:function(){ return head('Act 3: tap The Eye') + '<div id="coachDyn"></div>' + foot(''); },
+      dyn:function(){ return state.busy ? '<p class="coach-text">The Eye is concentrating. Wait for it.</p>' : '<p class="coach-text">Your spectator taps The Eye.</p>'; },
+      done:function(){ return state.revealed && !state.busy; }
+    });
+    steps.push({ bottom:true,
+      html:function(){ return head('There is your card') +
+        '<p class="coach-text">The Eye shows the card you banked at the very start. You typed <b>' + esc(CARD.typed) + '</b>.</p>' +
+        '<p class="coach-sub">' + esc(CARD.tip) + ' Digits work for 2 through 10 too, if your phone keyboard puts numbers above the letters (10s is the ten of spades).</p>' +
+        '<p class="coach-note">In the app, swipe down with two fingers over The Eye to open the secret menu.</p>' +
+        '<div class="coach-row"><button class="coach-btn alt" data-a="again" type="button">Try again</button><button class="coach-btn" data-a="skip" type="button">Back to menu</button></div>'; }
+    });
+  }
 
   function applyMode(){
     var typingOn = !!(cur && cur.typing);

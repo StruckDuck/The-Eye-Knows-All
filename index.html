@@ -236,6 +236,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   .menu-btn:hover, .menu-btn:focus-visible{ background:rgba(234,225,200,.1); }
+  .menu-cta-note{ margin:2px 0 0; font-size:.82rem; line-height:1.4; opacity:.8; }
   .menu-btn.main{ background:#EAE1C8; color:var(--ink); border-color:#EAE1C8; }
   .menu-btn.main:hover, .menu-btn.main:focus-visible{ background:#fff; }
   .menu-top{ display:flex; align-items:center; justify-content:flex-start; gap:22px; padding:8px 46px 12px 0; }
@@ -524,9 +525,15 @@
       </div>
 
       <section class="menu-sec">
-        <h2 class="menu-h2">What it looks like</h2>
-        <p>Ask a friend to think of something, like a name, a color or a city, and write it down so The Eye can&rsquo;t see or hear it. You type a question into your phone, right in front of them, and tap The Eye. It closes, it opens, and it tells them what they were thinking.</p>
+        <h2 class="menu-h2">The basic trick</h2>
+        <p id="pitch">Ask someone to write down a loved one&rsquo;s name where The Eye can&rsquo;t see it and show the group. You ask The Eye what the name is and tap it. The Eye answers with what they wrote.</p>
       </section>
+
+      <div class="menu-cta">
+        <a class="menu-btn main" href="demo.html?demo=1">Demo 1: The basic trick</a>
+        <a class="menu-btn main" href="demo.html?demo=2">Demo 2: Banking and the force</a>
+        <p class="menu-cta-note">Demo 2 shows how to bank a secret that you force later in the routine, while demonstrating the basic function of the app.</p>
+      </div>
 
       <section class="menu-sec">
         <h2 class="menu-h2">How it works</h2>
@@ -541,10 +548,6 @@
         </ol>
         <p>Want the spectator to type the question themselves? See Banking a secret below.</p>
       </section>
-
-      <div class="menu-cta">
-        <a class="menu-btn main" href="demo.html">Try a demonstration</a>
-      </div>
 
       <details class="deep-sec" open>
         <summary>Asking the question</summary>
@@ -1847,7 +1850,27 @@
   // only when it starts over The Eye card itself
   // ============================================================
   var secretMain = document.getElementById('secretMain');
-  function openSecretPanel(){ if (document.activeElement === questionInput) questionInput.blur(); secretOverlay.classList.add('open'); var pn = secretOverlay.querySelector('.secret-panel'); if (pn) pn.scrollTop = 0; }
+  // the pitch at the top of the menu changes each time the menu opens. the one shown is saved so the demos
+  // can use a matching example
+  var PITCHES = [
+    'Ask someone to write down a loved one\u2019s name where The Eye can\u2019t see it and show the group. You ask The Eye what the name is and tap it. The Eye answers with what they wrote.',
+    'Have someone point to something random in the room. You ask The Eye to guess what they are pointing to and tap it. The Eye guesses correctly.',
+    'Ask someone to pick their favorite color from a pack of crayons and put it behind their back so The Eye can\u2019t see it. You ask The Eye to guess what color they are holding and tap it. The Eye guesses correctly.',
+    'Ask someone to draw a shape on a piece of paper in front of the group so that The Eye can\u2019t see it. You ask The Eye to guess what shape they drew and tap it. The Eye guesses correctly.',
+    'Ask someone to write a number between 1-100 on a piece of paper in front of the group so that The Eye can\u2019t see. You ask The Eye to guess what number they wrote and tap it. The Eye guesses correctly.'
+  ];
+  function showNextPitch(){
+    var el = document.getElementById('pitch'); if (!el) return;
+    var i = 0;
+    try { i = parseInt(window.localStorage.getItem('eyePitch') || '0', 10) || 0; } catch(err){}
+    i = ((i % PITCHES.length) + PITCHES.length) % PITCHES.length;
+    el.textContent = PITCHES[i];
+    try {
+      window.localStorage.setItem('eyePitchShown', String(i));
+      window.localStorage.setItem('eyePitch', String((i + 1) % PITCHES.length));
+    } catch(err){}
+  }
+  function openSecretPanel(){ showNextPitch(); if (document.activeElement === questionInput) questionInput.blur(); secretOverlay.classList.add('open'); var pn = secretOverlay.querySelector('.secret-panel'); if (pn) pn.scrollTop = 0; }
   function closeSecretPanel(){ secretOverlay.classList.remove('open'); }
 
   // practice box in the menu: type a secret (the decoy sentence shows in the box),
