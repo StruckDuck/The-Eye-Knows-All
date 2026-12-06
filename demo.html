@@ -1803,8 +1803,7 @@
       '<p class="coach-text">You will perform the basic trick once on a pretend friend. It takes about a minute.</p>' +
       '<div class="coach-row"><button class="coach-skip" data-a="skip" type="button">Exit demo</button><button class="coach-btn" data-a="next" type="button">Start demonstration</button></div>';
     return head('Demo 2: Banking and the force') +
-      '<p class="coach-text">You will run the whole routine once on your phone: bank a force card, read a friend\u2019s mind, then reveal the banked card. It takes about three minutes.</p>' +
-      '<p class="coach-note">Each time you run this demo it uses a different card.</p>' +
+      '<p class="coach-text">You will now learn how to bank a secret so it can be brought back later. You will bank the secret while apparently showing how The Eye works: you ask it a yes or no question and it answers, like a magic 8 ball. Your audience only sees that game. Later you will reveal the banked secret. It takes about three minutes.</p>' +
       '<div class="coach-row"><button class="coach-skip" data-a="skip" type="button">Exit demo</button><button class="coach-btn" data-a="next" type="button">Start demonstration</button></div>';
   }});
 
@@ -1812,8 +1811,8 @@
   if (DEMO === 2){
     steps.push({
       allow:function(){ return [zitLow]; }, ring:function(){ return zitLow; }, tag:'Lower left zit', tiny:true,
-      html:function(){ return head('Act 1: the 8 ball') +
-        '<p class="coach-text">You start as if this is a magic 8 ball. Secretly, you will bank your force card. The card you will force is the <b>' + esc(CARD.words) + '</b>.</p>' +
+      html:function(){ return head('Act 1: show how The Eye works') +
+        '<p class="coach-text">Pretend you are showing a friend an 8 ball style app called The Eye Knows All. You ask a yes or no question and it answers. While you do, you will secretly bank your force card. The card you will force is the <b>' + esc(CARD.words) + '</b>.</p>' +
         '<p class="coach-sub">Tap the lower left zit before you type.</p>' + foot(''); },
       done:function(){ return capture.active && capture.bank; }
     });
@@ -1844,7 +1843,7 @@
     steps.push({ bottom:true,
       allow:function(){ return [pokeZone]; }, ring:function(){ return state.busy ? null : pokeZone; }, tag:'Tap The Eye',
       html:function(){ return head('The card is banked') +
-        '<p class="coach-text">The Eye answered like an 8 ball. That is all your audience sees. The card is now banked.</p>' +
+        '<p class="coach-text">Instead of showing what you secretly typed The Eye answered like an 8 ball. The card is now banked.</p>' +
         '<p class="coach-sub">Tap The Eye again to clear the question box. <b>Do not tap Reset.</b> Reset clears the banked card.</p>' + foot(''); },
       done:function(){ return clearedAgain(); }
     });
